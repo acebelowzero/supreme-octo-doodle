@@ -1,0 +1,11 @@
+configuration-as-code:1775.v810dc950b_514
+workflow-aggregator:596.v8c21c963d92d
+git:5.4.1
+ssh-slaves:2.953.vb_6f474ee08b_1
+docker-plugin:1.6.1
+docker-workflow:572.v950f58993843
+credentials-binding:652.v126a_775eb_85b_
+matrix-auth:3.2.2
+pipeline-github-lib:42.v0739460c4e4c
+job-dsl:1.89
+

@@ -1,0 +1,64 @@
+jenkins:
+  systemMessage: "Managed by Configuration as Code (CASC)."
+  numExecutors: 0
+  remotingSecurity:
+    enabled: true
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin123}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+  shell:
+    shell: "/bin/bash"
+security:
+  remotingCLI:
+    enabled: false
+tool:
+  git:
+    installations:
+      - name: "Default"
+        home: "/usr/bin/git"
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: SYSTEM
+              id: "agent-ssh-key"
+              username: "jenkins"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${SSH_PRIVATE_KEY:-}"
+                  passphrase: "${SSH_PRIVATE_KEY_PASSPHRASE:-}"
+clouds:
+  - docker:
+      name: "dind"
+      dockerHost:
+        uri: "tcp://dind:2375"
+      tlsVerify: false
+      templates:
+        - labelString: "docker"
+          connector:
+            attach:
+              user: "jenkins"
+          dockerTemplateBase:
+            image: "jenkins-custom-agent:latest"
+            network: "jenkins"
+          removeVolumes: true
+          remoteFs: "/home/jenkins"
+          instanceCapStr: "10"
+          pullStrategy: PULL_NEVER
+          forcePull: false
+          tty: true
+        
+credentials:
+  system:
+    domainCredentials: []
+
